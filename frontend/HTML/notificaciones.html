@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notificaciones - InterSkill</title>
+
+    <link rel="stylesheet" href="../CSS/estilos.css">
+    <link rel="stylesheet" href="../CSS/dashboard.css">
+    <link rel="stylesheet" href="../CSS/notificaciones.css">
+</head>
+
+<body>
+
+<header class="header">
+    <div class="container header-content">
+        <a href="inicio.html" class="logo">InterSkill</a>
+
+        <nav class="nav">
+            <a href="perfil.html">Perfil</a>
+
+            <a href="notificaciones.html">
+                Notificaciones
+                <span id="contadorNoti" class="badge-noti hidden">0</span>
+            </a>
+
+            <a href="#" id="logoutBtn">Cerrar sesión</a>
+        </nav>
+    </div>
+</header>
+
+<main class="notificaciones-container">
+
+    <div class="fila-botones">
+        <h2>Notificaciones</h2>
+
+        <div class="acciones">
+            <button id="btnMarcarTodas" class="btn-accion">Marcar todas</button>
+            <button id="btnEliminarTodas" class="btn-accion rojo">Eliminar todas</button>
+        </div>
+    </div>
+
+    <!-- ============================== -->
+<!-- FILTROS DE NOTIFICACIONES     -->
+<!-- ============================== -->
+<div class="filtros-container">
+
+    <!-- Filtro ESTADO -->
+    <div class="filtros-grupo">
+        <span class="filtro-titulo">Estado:</span>
+        <button class="chip" data-grupo="estado" data-valor="todas">Todas</button>
+        <button class="chip" data-grupo="estado" data-valor="no-leidas">No leídas</button>
+        <button class="chip" data-grupo="estado" data-valor="leidas">Leídas</button>
+    </div>
+
+    <!-- Filtro TIPO -->
+    <div class="filtros-grupo">
+        <span class="filtro-titulo">Tipo:</span>
+        <button class="chip" data-grupo="tipo" data-valor="seguridad">🔐 Seguridad</button>
+        <button class="chip" data-grupo="tipo" data-valor="alerta">⚠️ Alerta</button>
+        <button class="chip" data-grupo="tipo" data-valor="mensaje">📩 Mensaje</button>
+        <button class="chip" data-grupo="tipo" data-valor="logro">⭐ Logro</button>
+        <button class="chip" data-grupo="tipo" data-valor="general">🔔 General</button>
+    </div>
+
+    <!-- Filtro FECHA -->
+    <div class="filtros-grupo">
+        <span class="filtro-titulo">Fecha:</span>
+        <button class="chip" data-grupo="fecha" data-valor="hoy">Hoy</button>
+        <button class="chip" data-grupo="fecha" data-valor="ayer">Ayer</button>
+        <button class="chip" data-grupo="fecha" data-valor="semana">Semana</button>
+        <button class="chip" data-grupo="fecha" data-valor="antiguas">Antiguas</button>
+    </div>
+
+</div>
+
+
+    <p class="subtexto">Aquí puedes ver tus notificaciones recientes.</p>
+
+    <div id="listaNotificaciones">
+        <p class="sin-notificaciones">No tienes notificaciones nuevas.</p>
+    </div>
+</main>
+
+<script src="../JAVASCRIPT/notificaciones.js"></script>
+<script src="../JAVASCRIPT/contadorNotificaciones.js"></script>
+
+</body>
+</html>

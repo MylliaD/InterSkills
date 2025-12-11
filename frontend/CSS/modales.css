@@ -1,0 +1,230 @@
+/* ==========================================================
+   MODALES — ESTILOS PROFESIONALES CON DARK MODE
+========================================================== */
+
+/* Overlay del modal */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(4px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    opacity: 1;
+    transition: opacity 0.3s ease;
+}
+
+.modal-overlay.hidden {
+    display: none;
+    opacity: 0;
+}
+
+/* Contenedor del modal */
+.modal-content {
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 30px;
+    max-width: 500px;
+    width: 90%;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    position: relative;
+    animation: modalSlideIn 0.3s ease;
+}
+
+@keyframes modalSlideIn {
+    from {
+        transform: translateY(-50px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* Botón cerrar */
+.modal-close {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    color: #6b6b80;
+    transition: color 0.2s ease;
+}
+
+.modal-close:hover {
+    color: #1e1f29;
+}
+
+/* Título del modal */
+.modal-content h2 {
+    margin: 0 0 20px 0;
+    font-size: 24px;
+    font-weight: 700;
+    color: #1e1f29;
+}
+
+/* Formulario dentro del modal */
+.modal-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.modal-form label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #3b3b55;
+    margin-bottom: 5px;
+}
+
+.modal-form input,
+.modal-form select,
+.modal-form textarea {
+    width: 100%;
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid #d8d4ff;
+    font-size: 14px;
+    font-family: inherit;
+    background: #f7f6ff;
+    color: #22223a;
+    transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.modal-form input:focus,
+.modal-form select:focus,
+.modal-form textarea:focus {
+    outline: none;
+    background: #ffffff;
+    border-color: #5b3dfc;
+}
+
+.modal-form textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+/* Sistema de estrellas para calificación */
+.star-rating {
+    display: flex;
+    gap: 10px;
+    font-size: 32px;
+    cursor: pointer;
+}
+
+.star {
+    color: #d1d5db;
+    transition: color 0.2s ease, transform 0.1s ease;
+    user-select: none;
+}
+
+.star:hover,
+.star.active {
+    color: #fbbf24;
+    transform: scale(1.1);
+}
+
+/* Botones del modal */
+.modal-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 20px;
+    justify-content: flex-end;
+}
+
+.modal-btn {
+    padding: 10px 24px;
+    border-radius: 50px;
+    border: none;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.modal-btn-primary {
+    background: linear-gradient(135deg, #5b3dfc, #4327e0);
+    color: #ffffff;
+    box-shadow: 0 8px 20px rgba(91, 61, 252, 0.35);
+}
+
+.modal-btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 26px rgba(91, 61, 252, 0.45);
+}
+
+.modal-btn-secondary {
+    background: #f1f1f6;
+    color: #44445c;
+}
+
+.modal-btn-secondary:hover {
+    background: #e3e3f0;
+}
+
+/* ==========================================================
+   MODO OSCURO
+========================================================== */
+body.dark-mode .modal-overlay {
+    background: rgba(0, 0, 0, 0.8);
+}
+
+body.dark-mode .modal-content {
+    background: #1e293b;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7);
+}
+
+body.dark-mode .modal-close {
+    color: #94a3b8;
+}
+
+body.dark-mode .modal-close:hover {
+    color: #f3f4f6;
+}
+
+body.dark-mode .modal-content h2 {
+    color: #f3f4f6;
+}
+
+body.dark-mode .modal-form label {
+    color: #cbd5e1;
+}
+
+body.dark-mode .modal-form input,
+body.dark-mode .modal-form select,
+body.dark-mode .modal-form textarea {
+    background: #0f172a;
+    border-color: #334155;
+    color: #f3f4f6;
+}
+
+body.dark-mode .modal-form input::placeholder,
+body.dark-mode .modal-form textarea::placeholder {
+    color: #64748b;
+}
+
+body.dark-mode .modal-form input:focus,
+body.dark-mode .modal-form select:focus,
+body.dark-mode .modal-form textarea:focus {
+    background: #1e293b;
+    border-color: #6366f1;
+}
+
+body.dark-mode .modal-btn-secondary {
+    background: #334155;
+    color: #f3f4f6;
+}
+
+body.dark-mode .modal-btn-secondary:hover {
+    background: #475569;
+}

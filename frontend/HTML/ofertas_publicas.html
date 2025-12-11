@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Ofertas Públicas</title>
+    <link rel="stylesheet" href="../../frontend/CSS/ofertas_publicas.css">
+</head>
+
+<body>
+
+    <header class="header">
+        <h1>Ofertas Públicas</h1>
+        <div style="display: flex; gap: 1rem; align-items: center;">
+            <a href="../../frontend/HTML/mis_ofertas.html" class="btn-publicar" style="background: #6c63ff;">📋 Mis
+                Ofertas</a>
+            <a href="../../frontend/HTML/dashboard.html" class="btn-publicar" style="background: #555;">🏠 Dashboard</a>
+            <a href="../../frontend/HTML/publicar_oferta.html" class="btn-publicar">➕ Publicar Oferta</a>
+        </div>
+    </header>
+
+    <section class="filtros">
+        <input type="text" id="buscarTexto" placeholder="Buscar por título o habilidad...">
+
+        <select id="filtroCategorias">
+            <option value="">Categoría</option>
+        </select>
+
+        <input type="text" id="filtroUbicacion" placeholder="Ubicación">
+
+        <div class="precio-box">
+            <input type="number" id="precioMin" placeholder="Precio mín">
+            <input type="number" id="precioMax" placeholder="Precio máx">
+        </div>
+
+        <button id="btnFiltrar">Aplicar filtros</button>
+    </section>
+
+    <section id="contenedorOfertas" class="contenedor-ofertas">
+        <!-- Aquí se insertarán las ofertas -->
+    </section>
+
+    <script src="../../frontend/JAVASCRIPT/ofertas_publicas.js"></script>
+</body>
+
+</html>

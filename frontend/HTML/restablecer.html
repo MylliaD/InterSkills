@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restablecer contraseña - InterSkill</title>
+    <link rel="stylesheet" href="../CSS/estilos.css">
+    <link rel="stylesheet" href="../CSS/autenticacion.css">
+</head>
+<body>
+
+<header class="header">
+    <div class="container header-content">
+        <a href="inicio.html" class="logo">InterSkill</a>
+
+        <nav class="nav">
+            <a href="../HTML/inicio.html">Inicio</a>
+            <a href="../HTML/login.html">Iniciar sesión</a>
+        </nav>
+
+        <button class="menu-btn">☰</button>
+    </div>
+</header>
+
+<main class="auth-page">
+    <div class="auth-card">
+
+        <h2 class="auth-title">Restablecer contraseña</h2>
+        <p style="font-size:0.9rem; margin-bottom:1rem;">
+            Escribe el código que recibiste en tu correo y tu nueva contraseña.
+        </p>
+
+        <form id="restablecerForm" class="auth-form">
+
+            <div class="auth-field">
+                <label for="correoRest">Correo</label>
+                <input type="email" id="correoRest" required placeholder="usuario@correo.com">
+            </div>
+
+            <div class="auth-field">
+                <label for="codigo">Código de recuperación</label>
+                <input type="text" id="codigo" required placeholder="Ej: 123456">
+            </div>
+
+            <div class="auth-field">
+                <label for="nuevaContrasena">Nueva contraseña</label>
+                <input type="password" id="nuevaContrasena" required placeholder="Mínimo 8 caracteres">
+            </div>
+
+            <div class="auth-field">
+                <label for="confirmarContrasena">Confirmar contraseña</label>
+                <input type="password" id="confirmarContrasena" required>
+            </div>
+
+            <button type="submit" class="auth-button">
+                Guardar nueva contraseña
+            </button>
+
+            <p id="restablecerMessage" class="auth-message"></p>
+        </form>
+
+    </div>
+</main>
+
+<script src="../JAVASCRIPT/restablecer.js"></script>
+</body>
+</html>

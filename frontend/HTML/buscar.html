@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Búsqueda Global - InterSkill</title>
+    <link rel="stylesheet" href="../CSS/estilos.css">
+    <link rel="stylesheet" href="../CSS/dashboard.css">
+    <style>
+        .search-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .search-box {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 2rem;
+        }
+
+        .search-box input {
+            flex: 1;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+
+        .search-box button {
+            padding: 0 25px;
+            background: var(--primary-color, #6c5ce7);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .results-section {
+            margin-bottom: 2rem;
+        }
+
+        .results-section h3 {
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+            color: #444;
+        }
+
+        .result-card {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: transform 0.2s;
+        }
+
+        .result-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .result-info h4 {
+            margin: 0 0 5px 0;
+            color: var(--primary-color, #6c5ce7);
+        }
+
+        .result-info p {
+            margin: 0;
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .badge {
+            background: #eee;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            color: #555;
+        }
+
+        .no-results {
+            text-align: center;
+            color: #888;
+            padding: 2rem;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="container header-content">
+            <a href="inicio.html" class="logo">InterSkill</a>
+            <nav class="nav">
+                <a href="dashboard.html">Dashboard</a>
+                <a href="perfil.html">Perfil</a>
+                <a href="#" id="btnLogout">Cerrar sesión</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container" style="margin-top: 2.5rem;">
+        <div class="search-container">
+            <h1 style="margin-bottom: 1.5rem; text-align: center;">Búsqueda Global</h1>
+
+            <form id="searchForm" class="search-box">
+                <input type="text" id="searchInput" placeholder="Buscar usuarios, habilidades, categorías..." required
+                    minlength="2">
+                <button type="submit">Buscar</button>
+            </form>
+
+            <div id="loading" style="display:none; text-align: center; margin: 2rem;">
+                <div class="spinner"></div> Buscando...
+            </div>
+
+            <div id="resultsContainer">
+                <!-- Resultados aquí -->
+            </div>
+        </div>
+    </main>
+
+    <script src="../JAVASCRIPT/buscar.js"></script>
+    <script src="../JAVASCRIPT/configuracion.js"></script>
+</body>
+
+</html>

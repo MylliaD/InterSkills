@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Perfil - InterSkill</title>
+    <link rel="stylesheet" href="../CSS/perfil.css" />
+    <link rel="stylesheet" href="../CSS/modales.css" />
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="container header-content">
+            <a href="inicio.html" class="logo">InterSkill</a>
+            <nav class="nav">
+                <a href="inicio.html">Inicio</a>
+                <a href="dashboard.html">Dashboard</a>
+                <a href="#" id="logoutBtn">Cerrar sesión</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="perfil-container">
+
+        <!-- CABECERA PERFIL -->
+        <div class="perfil-header">
+            <img id="fotoPerfil" src="" alt="Foto de perfil" />
+            <div class="perfil-header-info">
+                <h1 id="nombreUsuario"></h1>
+                <p id="correoUsuario" class="perfil-detalle"></p>
+                <p id="ubicacionUsuario" class="perfil-detalle"></p>
+
+                <div class="perfil-flex">
+                    <span class="perfil-reputacion">
+                        ⭐ <span id="reputacionUsuario">0.0</span>
+                    </span>
+
+                    <span class="perfil-telefono">
+                        📱 <span id="telefonoUsuario">Sin teléfono</span>
+                    </span>
+                </div>
+
+                <!-- Botones de Acción (Solo visibles si no es mi propio perfil) -->
+                <div id="accionesPerfil" class="d-flex gap-2 mt-3" style="display:none;">
+                    <button id="btnWhatsApp" class="btn btn-primary btn-sm">💬 WhatsApp</button>
+                    <button id="btnContactar" class="btn btn-primary btn-sm">📧 Contactar</button>
+                    <button id="btnCalificar" class="btn btn-warning btn-sm">⭐ Calificar</button>
+                    <button id="btnOfertaPrivada" class="btn btn-success btn-sm">💼 Oferta Privada</button>
+                </div>
+
+                <button id="btnCambiarFoto" class="btn-morado mt-3">Cambiar Foto</button>
+                <input type="file" id="inputFoto" accept="image/*" style="display:none;">
+            </div>
+        </div>
+
+        <!-- TABS -->
+        <div class="tabs">
+            <button class="tab active" data-tab="info">Información</button>
+            <button class="tab" data-tab="redes">Redes Sociales</button>
+            <button class="tab" data-tab="experiencia">Experiencia</button>
+            <button class="tab" data-tab="habilidades">Habilidades</button>
+            <button class="tab" data-tab="calificaciones">Calificaciones</button>
+        </div>
+
+        <!-- CONTENIDO TAB: INFORMACIÓN -->
+        <div class="tab-content active" id="info">
+            <h2>Información personal</h2>
+
+            <form id="formInfo" class="form-grid">
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="nombre">Nombre completo</label>
+                        <input type="text" id="nombre" placeholder="Escribe tu nombre completo" />
+                    </div>
+
+                    <div class="form-group">
+                        <label for="correo">Correo electrónico</label>
+                        <input type="email" id="correo" disabled placeholder="Tu correo registrado" />
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="telefono">Teléfono</label>
+                        <input type="text" id="telefono" placeholder="Ej: +57 300 1234567" />
+                    </div>
+
+                    <div class="form-group">
+                        <label for="fecha_nacimiento">Fecha de nacimiento</label>
+                        <input type="date" id="fecha_nacimiento" />
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="ubicacion">Ubicación</label>
+                        <input type="text" id="ubicacion" placeholder="Ciudad - País" />
+                    </div>
+
+                    <div class="form-group">
+                        <label for="nomenclatura">Dirección (nomenclatura)</label>
+                        <input type="text" id="nomenclatura" placeholder="Ej: Calle 20 #15-30" />
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="barrio">Barrio</label>
+                        <input type="text" id="barrio" placeholder="Ej: San Martín" />
+                    </div>
+
+                    <div class="form-group">
+                        <label for="localidad">Localidad</label>
+                        <input type="text" id="localidad" placeholder="Ej: Suba" />
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="biografia">Biografía</label>
+                    <textarea id="biografia" rows="3"
+                        placeholder="Cuenta algo sobre ti, tu experiencia o intereses..."></textarea>
+                </div>
+
+                <div class="info-actions">
+                    <p id="infoMessage" class="form-message"></p>
+
+                    <div>
+                        <button type="button" id="btnCancelarInfo" class="btn btn-secondary">Cancelar</button>
+                        <button type="submit" class="btn">Guardar cambios</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+
+        <!-- CONTENIDO TAB: REDES -->
+        <div class="tab-content" id="redes">
+            <h2>Redes Sociales</h2>
+
+            <form id="formRed" class="form-grid">
+                <div class="form-group">
+                    <label for="tiktok">🎵 TikTok</label>
+                    <input type="url" id="tiktok" placeholder="https://tiktok.com/@usuario" />
+                </div>
+
+                <div class="form-group">
+                    <label for="instagram">📷 Instagram</label>
+                    <input type="url" id="instagram" placeholder="https://instagram.com/usuario" />
+                </div>
+
+                <div class="form-group">
+                    <label for="facebook">👥 Facebook</label>
+                    <input type="url" id="facebook" placeholder="https://facebook.com/usuario" />
+                </div>
+
+                <div class="form-group">
+                    <label for="linkedin">💼 LinkedIn</label>
+                    <input type="url" id="linkedin" placeholder="https://linkedin.com/in/usuario" />
+                </div>
+
+                <div class="form-group">
+                    <label for="twitter">🐦 Twitter / X</label>
+                    <input type="url" id="twitter" placeholder="https://twitter.com/usuario" />
+                </div>
+
+                <div class="form-group">
+                    <label for="youtube">▶️ YouTube</label>
+                    <input type="url" id="youtube" placeholder="https://youtube.com/@usuario" />
+                </div>
+
+                <div class="form-group" style="grid-column: span 2;">
+                    <button type="submit" class="btn" style="width: 100%;">Guardar Redes Sociales</button>
+                </div>
+            </form>
+
+            <p id="redesMessage" class="form-message"></p>
+            <div id="listaRedes"></div>
+        </div>
+
+        <!-- CONTENIDO TAB: EXPERIENCIA -->
+        <div class="tab-content" id="experiencia">
+            <h2>Experiencia Profesional</h2>
+
+            <form id="formExperiencia" class="form-grid">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="empresa">Empresa</label>
+                        <input type="text" id="empresa" placeholder="Nombre de la empresa" required />
+                    </div>
+
+                    <div class="form-group">
+                        <label for="cargo">Cargo</label>
+                        <input type="text" id="cargo" placeholder="Ej: Auxiliar administrativo" required />
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="fecha_inicio">Fecha inicio</label>
+                        <input type="date" id="fecha_inicio" required />
+                    </div>
+
+                    <div class="form-group">
+                        <label for="fecha_fin">Fecha fin</label>
+                        <input type="date" id="fecha_fin" />
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="descripcion">Descripción</label>
+                    <textarea id="descripcion" rows="3"
+                        placeholder="Describe tus funciones, logros y responsabilidades en este cargo..."></textarea>
+                </div>
+
+                <div class="info-actions">
+                    <p id="msgExperiencia" class="form-message"></p>
+                    <button type="submit" class="btn">Agregar experiencia</button>
+                </div>
+            </form>
+
+            <h3>Mis experiencias</h3>
+            <div id="listaExperiencia"></div>
+        </div>
+
+
+        <div class="tab-content" id="habilidades">
+            <h2>Habilidades</h2>
+
+            <form id="formHab" class="form-grid">
+
+                <!-- Seleccionar categoría -->
+                <label for="selectCategoria">Categoría</label>
+                <select id="selectCategoria">
+                    <option value="">Selecciona una categoría...</option>
+                </select>
+
+                <label for="selectHabilidad">Habilidad</label>
+                <select id="selectHabilidad">
+                    <option value="">Selecciona una habilidad...</option>
+                </select>
+
+                <div class="form-group">
+                    <label for="nivel">Nivel</label>
+                    <select id="nivel">
+                        <option value="1">Bajo</option>
+                        <option value="2">Medio</option>
+                        <option value="3" selected>Alto</option>
+                        <option value="4">Profesional</option>
+                        <option value="5">Experto</option>
+                    </select>
+                </div>
+
+                <div class="form-group" style="width:100%;">
+                    <label for="descripcion_personal">Descripción personal</label>
+                    <textarea id="descripcion_personal" rows="2"
+                        placeholder="Explica tu experiencia con esta habilidad..."></textarea>
+                </div>
+
+                <button type="submit" class="btn">Agregar / Actualizar</button>
+            </form>
+
+            <p id="habMessage" class="form-message"></p>
+
+            <h3>Mis habilidades</h3>
+            <div id="listaHabilidades" class="habilidades-lista"></div>
+        </div>
+
+
+        <!-- CONTENIDO TAB: CALIFICACIONES -->
+        <div class="tab-content" id="calificaciones">
+            <h2>Calificaciones recibidas</h2>
+            <div id="listaCalificaciones"></div>
+        </div>
+    </div>
+
+    <!-- =====================================================
+                             MODALES
+        ===================================================== -->
+
+    <!-- Modal: Contactar por Correo -->
+    <div id="modalContactar" class="modal-overlay hidden">
+        <div class="modal-content">
+            <button class="modal-close" onclick="cerrarModal('modalContactar')">×</button>
+            <h2>📧 Contactar Usuario</h2>
+            <div class="modal-form">
+                <label for="asuntoContacto">Asunto</label>
+                <input type="text" id="asuntoContacto" placeholder="Ej: Consulta sobre servicio">
+
+                <label for="mensajeContacto">Mensaje</label>
+                <textarea id="mensajeContacto" placeholder="Escribe tu mensaje aquí..."></textarea>
+
+                <div class="modal-actions">
+                    <button class="modal-btn modal-btn-secondary"
+                        onclick="cerrarModal('modalContactar')">Cancelar</button>
+                    <button class="modal-btn modal-btn-primary" id="btnEnviarContacto">Enviar Mensaje</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Calificar Usuario -->
+    <div id="modalCalificar" class="modal-overlay hidden">
+        <div class="modal-content">
+            <button class="modal-close" onclick="cerrarModal('modalCalificar')">×</button>
+            <h2>⭐ Calificar Usuario</h2>
+            <div class="modal-form">
+                <label>Calificación</label>
+                <div class="star-rating" id="starRating">
+                    <span class="star" data-value="1">★</span>
+                    <span class="star" data-value="2">★</span>
+                    <span class="star" data-value="3">★</span>
+                    <span class="star" data-value="4">★</span>
+                    <span class="star" data-value="5">★</span>
+                </div>
+                <input type="hidden" id="estrellasCalificar" value="5">
+
+                <label for="selectOfertaCalificar">Oferta Relacionada</label>
+                <select id="selectOfertaCalificar">
+                    <option value="1">Servicio General</option>
+                </select>
+
+                <label for="comentarioCalificar">Comentario</label>
+                <textarea id="comentarioCalificar" placeholder="Comparte tu experiencia..."></textarea>
+
+                <div class="modal-actions">
+                    <button class="modal-btn modal-btn-secondary"
+                        onclick="cerrarModal('modalCalificar')">Cancelar</button>
+                    <button class="modal-btn modal-btn-primary" id="btnEnviarCalificacion">Enviar Calificación</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Oferta Privada -->
+    <div id="modalOfertaPrivada" class="modal-overlay hidden">
+        <div class="modal-content">
+            <button class="modal-close" onclick="cerrarModal('modalOfertaPrivada')">×</button>
+            <h2>💼 Enviar Oferta Privada</h2>
+            <div class="modal-form">
+                <label for="selectHabilidadPrivada">Habilidad Solicitada</label>
+                <select id="selectHabilidadPrivada">
+                    <option value="">Cargando...</option>
+                </select>
+
+                <label for="descripcionOfertaPrivada">Descripción de la Oferta</label>
+                <textarea id="descripcionOfertaPrivada"
+                    placeholder="Describe los detalles del trabajo que necesitas..."></textarea>
+
+                <div class="modal-actions">
+                    <button class="modal-btn modal-btn-secondary"
+                        onclick="cerrarModal('modalOfertaPrivada')">Cancelar</button>
+                    <button class="modal-btn modal-btn-primary" id="btnEnviarOfertaPrivada">Enviar Oferta</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../JAVASCRIPT/perfil.js"></script>
+    <script src="../JAVASCRIPT/configuracion.js"></script>
+</body>
+
+</html>

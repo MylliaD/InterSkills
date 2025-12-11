@@ -1,0 +1,260 @@
+body {
+    margin: 0;
+    font-family: Arial;
+    background: #f2f2f2;
+}
+
+.header {
+    background: #005eff;
+    color: white;
+    padding: 18px 22px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.btn-volver {
+    color: white;
+    background: rgba(255,255,255,0.2);
+    text-decoration: none;
+    padding: 8px 12px;
+    border-radius: 5px;
+}
+
+.container {
+    width: 90%;
+    max-width: 720px;
+    margin: 25px auto;
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.campo {
+    margin-top: 18px;
+}
+
+.campo label {
+    font-weight: bold;
+    display: block;
+    margin-bottom: 8px;
+}
+
+.campo input,
+.campo select,
+.campo textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+.preview {
+    display: flex;
+    gap: 12px;
+    margin-top: 12px;
+    flex-wrap: wrap;
+}
+
+.preview img {
+    width: 140px;
+    height: 140px;
+    object-fit: cover;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+
+.btn-publicar {
+    width: 100%;
+    margin-top: 28px;
+    padding: 14px;
+    background: #00b55c;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.mensaje {
+    margin-top: 15px;
+    font-weight: bold;
+    text-align: center;
+}
+
+.tarjeta-habilidad {
+    margin-top: 15px;
+    padding: 12px;
+    border-radius: 8px;
+    background: #f9f9f9;
+    border-left: 5px solid #4CAF50;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.tarjeta-habilidad h3 {
+    margin-top: 0;
+}
+
+/* ===============================
+   ESTILOS GENERALES
+=============================== */
+body {
+    margin: 0;
+    font-family: "Poppins", sans-serif;
+    background: #f5f6ff;
+    color: #333;
+}
+
+/* ===============================
+   HEADER
+=============================== */
+.header {
+    background: #0d6efd;
+    padding: 25px;
+    color: white;
+    text-align: left;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.btn-volver {
+    position: absolute;
+    top: 25px;
+    right: 30px;
+    color: white;
+    text-decoration: none;
+    font-size: 16px;
+}
+
+/* ===============================
+   CONTENEDOR PRINCIPAL
+=============================== */
+.container {
+    max-width: 850px;
+    background: white;
+    margin: 40px auto;
+    padding: 35px;
+    border-radius: 16px;
+    box-shadow: 0px 10px 25px rgba(0,0,0,0.08);
+}
+
+/* ===============================
+   CAMPOS DEL FORMULARIO
+=============================== */
+.campo {
+    margin-bottom: 25px;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #444;
+    font-size: 15px;
+}
+
+input[type="text"],
+input[type="number"],
+textarea,
+select {
+    width: 100%;
+    padding: 12px 16px;
+    border-radius: 10px;
+    border: 2px solid #e3e6ff;
+    background: #f7f7ff;
+    font-size: 15px;
+    transition: all 0.2s ease-in-out;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    border-color: #7b61ff;
+    background: white;
+    outline: none;
+    box-shadow: 0px 0px 0px 3px rgba(123, 97, 255, 0.2);
+}
+
+textarea {
+    resize: vertical;
+}
+
+/* ===============================
+   BOTÓN PRINCIPAL
+=============================== */
+.btn-publicar {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(135deg, #6a5af9, #7b61ff);
+    color: white;
+    font-size: 17px;
+    font-weight: bold;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: 0.3s;
+    margin-top: 15px;
+}
+
+.btn-publicar:hover {
+    background: linear-gradient(135deg, #5a4de4, #6c53ff);
+    transform: translateY(-2px);
+}
+
+/* ===============================
+   TARJETA DE INFORMACIÓN DE HABILIDAD
+=============================== */
+.tarjeta-habilidad {
+    background: #f3f0ff;
+    border-left: 5px solid #7b61ff;
+    padding: 15px;
+    margin-top: 10px;
+    border-radius: 10px;
+    animation: fadeIn 0.3s ease-in-out;
+}
+
+.tarjeta-habilidad h3 {
+    margin: 0 0 10px 0;
+    font-size: 18px;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(5px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===============================
+   PREVIEW DE IMÁGENES
+=============================== */
+.preview img {
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+    margin-right: 10px;
+    margin-bottom: 10px;
+    border-radius: 10px;
+    border: 2px solid #e5e5ff;
+}
+
+/* ===============================
+   LISTA DE ARCHIVOS EXTRA
+=============================== */
+#listaArchivos li {
+    padding: 8px;
+    background: #f3f3ff;
+    border-radius: 8px;
+    margin-bottom: 5px;
+    font-size: 14px;
+}
+
+/* ===============================
+   MENSAJE FINAL
+=============================== */
+.mensaje {
+    text-align: center;
+    font-size: 16px;
+    font-weight: 600;
+    margin-top: 15px;
+}

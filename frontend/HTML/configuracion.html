@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Configuración - InterSkill</title>
+    <link rel="stylesheet" href="../CSS/estilos.css">
+    <link rel="stylesheet" href="../CSS/dashboard.css">
+    <style>
+        .settings-container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .setting-item {
+            background: var(--blanco);
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            box-shadow: var(--sombra);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .setting-info h3 {
+            margin: 0 0 5px 0;
+            color: var(--texto);
+        }
+
+        .setting-info p {
+            margin: 0;
+            color: var(--texto-suave);
+            font-size: 0.9rem;
+        }
+
+        /* Switch Toggle */
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 60px;
+            height: 34px;
+        }
+
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: .4s;
+            border-radius: 34px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 26px;
+            width: 26px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+
+        input:checked+.slider {
+            background-color: var(--morado);
+        }
+
+        input:checked+.slider:before {
+            transform: translateX(26px);
+        }
+
+        /* Font Size Buttons */
+        .font-controls {
+            display: flex;
+            gap: 10px;
+        }
+
+        .font-btn {
+            padding: 8px 16px;
+            border: 2px solid var(--morado);
+            background: transparent;
+            color: var(--morado);
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .font-btn.active {
+            background: var(--morado);
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="container header-content">
+            <a href="inicio.html" class="logo">InterSkill</a>
+            <nav class="nav">
+                <a href="dashboard.html">Dashboard</a>
+                <a href="perfil.html">Perfil</a>
+                <a href="#" id="btnLogout">Cerrar sesión</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container" style="margin-top: 2.5rem;">
+        <div class="settings-container">
+            <h1 style="margin-bottom: 2rem; text-align: center;">Configuración</h1>
+
+            <!-- Modo Oscuro -->
+            <div class="setting-item">
+                <div class="setting-info">
+                    <h3>Modo Oscuro</h3>
+                    <p>Cambia la apariencia de la aplicación a colores oscuros.</p>
+                </div>
+                <label class="switch">
+                    <input type="checkbox" id="darkModeToggle">
+                    <span class="slider"></span>
+                </label>
+            </div>
+
+            <!-- Tamaño de Fuente -->
+            <div class="setting-item">
+                <div class="setting-info">
+                    <h3>Tamaño de Fuente</h3>
+                    <p>Ajusta el tamaño del texto para mejor legibilidad.</p>
+                </div>
+                <div class="font-controls">
+                    <button class="font-btn" data-size="small" style="font-size: 14px;">A</button>
+                    <button class="font-btn" data-size="medium" style="font-size: 16px;">A</button>
+                    <button class="font-btn" data-size="large" style="font-size: 18px;">A</button>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 2rem;">
+                <a href="dashboard.html" class="btn-secondary">Volver al Dashboard</a>
+            </div>
+        </div>
+    </main>
+
+    <script src="../JAVASCRIPT/configuracion.js"></script>
+</body>
+
+</html>

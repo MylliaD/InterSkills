@@ -1,0 +1,646 @@
+/* ==========================================================
+   PALETA / TOKENS
+========================================================== */
+:root {
+  --morado: #5b3dfc;
+  --morado-oscuro: #4327e0;
+  --morado-suave: #f4f1ff;
+  --accent: #ffb347;
+  --bg-body: #f3f5ff;
+  --texto: #1f2133;
+  --texto-sec: #6c7190;
+  --borde-suave: #e1defb;
+  --borde-claro: #f0eeff;
+  --shadow-soft: 0 12px 30px rgba(15, 23, 42, 0.12);
+  --shadow-card: 0 10px 24px rgba(15, 23, 42, 0.10);
+}
+
+/* ==========================================================
+   BASE
+========================================================== */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+  background: radial-gradient(circle at top left, #ebe4ff 0, #f6f7ff 40%, #eef3ff 100%);
+  color: var(--texto);
+}
+
+/* ==========================================================
+   HEADER / NAVBAR
+========================================================== */
+.header {
+  width: 100%;
+  background: linear-gradient(135deg, var(--morado), var(--morado-oscuro));
+  padding: 12px 0;
+  color: #fff;
+  box-shadow: 0 4px 16px rgba(37, 42, 97, 0.35);
+}
+
+.header-content {
+  width: 90%;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  color: #fff;
+  text-decoration: none;
+}
+
+.nav a {
+  text-decoration: none;
+  color: #fff;
+  font-weight: 500;
+  margin-left: 18px;
+  font-size: 15px;
+  opacity: 0.9;
+  transition: opacity 0.2s ease;
+}
+
+.nav a:hover {
+  opacity: 1;
+}
+
+/* ==========================================================
+   CONTENEDOR PRINCIPAL
+========================================================== */
+.perfil-container {
+  max-width: 1180px;
+  margin: 28px auto 50px;
+  padding: 20px 24px 36px;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 28px;
+  box-shadow: var(--shadow-soft);
+  backdrop-filter: blur(8px);
+}
+
+/* ==========================================================
+   CABECERA DEL PERFIL
+========================================================== */
+.perfil-header {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  background: #ffffff;
+  padding: 24px 26px;
+  border-radius: 22px;
+  border: 1px solid var(--borde-claro);
+  box-shadow: var(--shadow-card);
+}
+
+#fotoPerfil {
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #ecebff;
+  box-shadow: 0 6px 16px rgba(76, 60, 255, 0.35);
+}
+
+.perfil-header-info h1 {
+  margin: 0 0 4px;
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--texto);
+}
+
+.perfil-detalle {
+  margin: 2px 0;
+  color: var(--texto-sec);
+  font-size: 14px;
+}
+
+.perfil-flex {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 8px 0 10px;
+  flex-wrap: wrap;
+}
+
+.perfil-reputacion {
+  background: #ffe9a8;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 13px;
+}
+
+.perfil-telefono {
+  font-size: 13px;
+  color: #4a4a66;
+}
+
+/* Botón cambiar foto */
+.btn-morado {
+  background: linear-gradient(135deg, var(--morado), var(--morado-oscuro));
+  color: #fff;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  box-shadow: 0 7px 18px rgba(76, 60, 255, 0.35);
+  transition: transform 0.12s ease, box-shadow 0.12s ease, opacity 0.1s ease;
+}
+
+.btn-morado:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 26px rgba(76, 60, 255, 0.45);
+  opacity: 0.96;
+}
+
+/* ==========================================================
+   TABS
+========================================================== */
+.tabs {
+  margin-top: 26px;
+  padding: 0 5px;
+  background: #ffffff;
+  border-radius: 16px 16px 0 0;
+  border-bottom: 1px solid var(--borde-suave);
+  display: flex;
+  gap: 18px;
+  overflow-x: auto;
+}
+
+.tab {
+  background: transparent;
+  border: none;
+  padding: 12px 16px;
+  cursor: pointer;
+  font-size: 15px;
+  color: #8080a0;
+  font-weight: 500;
+  position: relative;
+  white-space: nowrap;
+}
+
+.tab:hover {
+  color: var(--morado);
+}
+
+.tab.active {
+  color: var(--morado-oscuro);
+  font-weight: 600;
+}
+
+.tab.active::after {
+  content: "";
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: -1px;
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--accent), var(--morado));
+}
+
+/* ==========================================================
+   CONTENIDO TABS
+========================================================== */
+.tab-content {
+  display: none;
+  margin-top: 0;
+  padding-top: 20px;
+}
+
+.tab-content.active {
+  display: block;
+}
+
+#info h2,
+#redes h2,
+#experiencia h2,
+#habilidades h2,
+#calificaciones h2 {
+  font-size: 22px;
+  margin: 18px 0 12px;
+  color: var(--texto);
+  font-weight: 700;
+}
+
+/* ==========================================================
+   FORMULARIOS GENERALES
+========================================================== */
+.form-grid {
+  position: relative;
+  background: #fbfaff;
+  padding: 22px 24px 24px;
+  border-radius: 18px;
+  border: 1px solid var(--borde-suave);
+  box-shadow: var(--shadow-card);
+}
+
+.form-grid::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 18px;
+  bottom: 18px;
+  width: 4px;
+  border-radius: 0 999px 999px 0;
+  background: linear-gradient(180deg, var(--accent), var(--morado));
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 24px;
+  margin-bottom: 16px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #3b3b55;
+  margin-bottom: 6px;
+}
+
+input,
+select,
+textarea {
+  background: #f7f6ff;
+  border-radius: 10px;
+  border: 1px solid #d8d4ff;
+  font-size: 14px;
+  color: #22223a;
+  padding: 10px;
+  width: 100%;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #a2a1c5;
+}
+
+textarea {
+  resize: vertical;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  background: #ffffff;
+  border-color: var(--morado);
+  box-shadow: 0 0 0 1px rgba(76, 60, 255, 0.2);
+}
+
+.info-actions {
+  margin-top: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.form-message {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* ==========================================================
+   BOTONES GENERALES
+========================================================== */
+.btn {
+  background: linear-gradient(135deg, var(--morado), #7b5bff);
+  color: #ffffff;
+  padding: 9px 18px;
+  border-radius: 999px;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  box-shadow: 0 8px 20px rgba(76, 60, 255, 0.35);
+  transition: transform 0.08s ease, box-shadow 0.08s ease, opacity 0.1s ease;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 26px rgba(76, 60, 255, 0.45);
+  opacity: 0.95;
+}
+
+.btn-secondary {
+  background: #f1f1f6;
+  color: #44445c;
+  box-shadow: none;
+}
+
+.btn-secondary:hover {
+  background: #e3e3f0;
+}
+
+.btn-danger {
+  background: #e74c3c;
+  color: #fff;
+  padding: 8px 12px;
+  border-radius: 999px;
+  border: none;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.btn-danger:hover {
+  background: #c0392b;
+}
+
+/* ==========================================================
+   CARDS (REDES, EXP, HAB, CALIF)
+========================================================== */
+.card {
+  background: #fbfaff;
+  border-radius: 16px;
+  border: 1px solid var(--borde-suave);
+  box-shadow: var(--shadow-card);
+  padding: 18px 20px;
+  margin-bottom: 15px;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px rgba(15, 23, 42, 0.16);
+}
+
+.card h3 {
+  margin-top: 0;
+  margin-bottom: 6px;
+  color: var(--texto);
+}
+
+/* ==========================================================
+   TAB: REDES
+========================================================== */
+#redes #formRed {
+  margin-top: 10px;
+}
+
+#listaRedes a {
+  color: var(--morado-oscuro);
+  text-decoration: none;
+  word-break: break-all;
+}
+
+#listaRedes a:hover {
+  text-decoration: underline;
+}
+
+/* ==========================================================
+   TAB: EXPERIENCIA
+========================================================== */
+#experiencia #formExp {
+  margin-top: 8px;
+}
+
+#listaExperiencia p {
+  margin: 4px 0;
+  color: var(--texto-sec);
+}
+
+/* ==========================================================
+   TAB: HABILIDADES (SPECIAL ULTRA PRO)
+========================================================== */
+
+/* Contenedor del form de habilidades */
+#habilidades #formHab {
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 26px 28px;
+  border: 1px solid var(--borde-claro);
+  box-shadow: var(--shadow-card);
+  margin-top: 14px;
+}
+
+/* Reutilizamos grid bonito */
+#habilidades #formHab.form-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 24px;
+}
+
+/* Cada .form-group se ve igual que el resto */
+#habilidades #formHab .form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Descripción ocupa todo el ancho (3er form-group) */
+#habilidades #formHab .form-group:nth-child(3) {
+  grid-column: 1 / -1;
+}
+
+#descripcion_personal {
+  min-height: 90px;
+}
+
+/* Botón centrado y más protagonista */
+#habilidades #formHab .btn {
+  width: 240px;
+  margin: 10px auto 0;
+  display: block;
+}
+
+/* Mensaje de feedback */
+#habMessage {
+  margin-top: 10px;
+  text-align: center;
+}
+
+/* Título "Mis habilidades" separado bonito */
+#habilidades h3 {
+  margin-top: 28px;
+  margin-bottom: 14px;
+}
+
+/* Cards de habilidades más pro */
+#listaHabilidades .card {
+  padding: 20px 22px;
+  border-radius: 18px;
+  border: 1px solid #e2e0ff;
+  background: #ffffff;
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.12);
+}
+
+#listaHabilidades .card p {
+  margin: 5px 0;
+  color: #565777;
+}
+
+/* Nivel resaltado */
+#listaHabilidades .card p strong {
+  background: var(--morado-suave);
+  padding: 2px 8px;
+  border-radius: 10px;
+  margin-right: 4px;
+}
+
+/* ==========================================================
+   TAB: CALIFICACIONES
+========================================================== */
+
+#listaCalificaciones .card small {
+  color: var(--texto-sec);
+}
+
+/* ==========================================================
+   RESPONSIVE
+========================================================== */
+@media (max-width: 900px) {
+  .perfil-container {
+    padding: 14px 14px 26px;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .perfil-header {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  #fotoPerfil {
+    margin-bottom: 10px;
+  }
+
+  .info-actions {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 768px) {
+
+  .form-row,
+  #habilidades #formHab.form-row {
+    grid-template-columns: 1fr;
+  }
+
+  #habilidades #formHab .form-group:nth-child(3) {
+    grid-column: auto;
+  }
+
+  .tabs {
+    gap: 10px;
+  }
+}
+
+/* ==========================================================
+   MODO OSCURO (Overrides)
+========================================================== */
+body.dark-mode {
+  background: radial-gradient(circle at top left, #1e1b4b 0, #0f172a 40%, #020617 100%);
+  color: #f3f4f6;
+}
+
+body.dark-mode .perfil-container {
+  background: rgba(30, 41, 59, 0.95);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+}
+
+body.dark-mode .perfil-header {
+  background: #1e293b;
+  border-color: #334155;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3);
+}
+
+body.dark-mode .perfil-header-info h1 {
+  color: #f3f4f6;
+}
+
+body.dark-mode .perfil-detalle {
+  color: #94a3b8;
+}
+
+body.dark-mode .perfil-telefono {
+  color: #cbd5e1;
+}
+
+body.dark-mode .tabs {
+  background: #1e293b;
+  border-bottom-color: #334155;
+}
+
+body.dark-mode .tab {
+  color: #94a3b8;
+}
+
+body.dark-mode .tab:hover {
+  color: #818cf8;
+}
+
+body.dark-mode .tab.active {
+  color: #c7d2fe;
+}
+
+body.dark-mode .form-grid {
+  background: #1e293b;
+  border-color: #334155;
+}
+
+body.dark-mode .form-group label {
+  color: #cbd5e1;
+}
+
+body.dark-mode input,
+body.dark-mode select,
+body.dark-mode textarea {
+  background: #0f172a;
+  border-color: #334155;
+  color: #f3f4f6;
+}
+
+body.dark-mode input:focus,
+body.dark-mode select:focus,
+body.dark-mode textarea:focus {
+  background: #1e293b;
+  border-color: #6366f1;
+}
+
+body.dark-mode .card {
+  background: #1e293b;
+  border-color: #334155;
+}
+
+body.dark-mode .card h3 {
+  color: #f3f4f6;
+}
+
+body.dark-mode #listaExperiencia p,
+body.dark-mode #listaHabilidades .card p {
+  color: #cbd5e1;
+}
+
+body.dark-mode #habilidades #formHab {
+  background: #1e293b;
+  border-color: #334155;
+}
+
+body.dark-mode #listaRedes a {
+  color: #818cf8;
+}
+
+body.dark-mode .btn-secondary {
+  background: #334155;
+  color: #f3f4f6;
+}
+
+body.dark-mode .btn-secondary:hover {
+  background: #475569;
+}

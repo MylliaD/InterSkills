@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Publicar Oferta</title>
+    <link rel="stylesheet" href="../../frontend/CSS/publicar_oferta.css">
+</head>
+<body>
+
+<header class="header">
+    <h1>Describe Tus Habilidades</h1>
+    <a href="ofertas_publicas.html" class="btn-volver">← Volver</a>
+</header>
+
+<main class="container">
+
+    <form id="formOferta" enctype="multipart/form-data">
+
+        <!-- TÍTULO -->
+        <div class="campo">
+            <label>Título de tu habilidad *</label>
+            <input type="text" name="titulo" id="titulo" required>
+        </div>
+
+        <label for="categoria" class="form-label">Categoría *</label>
+            <select id="categoria" name="id_categoria" required>
+                <option value="">-- Selecciona una categoría --</option>
+            </select>
+
+        <!-- DESCRIPCIÓN -->
+        <div class="campo">
+            <label>Describe tu habilidad *</label>
+            <textarea name="descripcion" id="descripcion" rows="5" required></textarea>
+        </div>
+
+        <!-- PRECIO -->
+        <div class="campo">
+            <label>Precio (opcional)</label>
+            <input type="number" name="precio" id="precio" min="0" placeholder="A convenir si lo dejas vacío">
+        </div>
+        <div class="campo">
+    <label>Habilidad que ofreces a cambio (opcional)</label>
+    <select id="id_habilidad" name="id_habilidad">
+        <option value="">-- No ofrecer habilidad --</option>
+    </select>
+
+    <div id="infoHabilidad" class="tarjeta-habilidad" style="display:none;"></div>
+</div>
+
+
+
+        <!-- UBICACIÓN -->
+        <div class="campo">
+            <label>Ubicación *</label>
+            <input type="text" name="ubicacion" id="ubicacion" required>
+        </div>
+
+        <!-- IMÁGENES -->
+        <div class="campo">
+            <label>Imágenes de tu habilidad (opcional)</label>
+            <input type="file" id="imagenes" name="archivos" multiple accept=".jpg,.jpeg,.png">
+            <div id="previewImagenes" class="preview"></div>
+        </div>
+
+        <!-- ARCHIVOS -->
+        <div class="campo">
+            <label>Archivos adicionales (opcional)</label>
+            <input type="file" id="archivos_extra" name="archivos" multiple accept=".pdf,.zip,.rar,.doc,.docx">
+            <ul id="listaArchivos"></ul>
+        </div>
+
+        <button type="submit" class="btn-publicar">Publicar oferta</button>
+    </form>
+
+    <p id="mensaje" class="mensaje"></p>
+
+</main>
+
+<script src="../../frontend/JAVASCRIPT/publicar_oferta.js"></script>
+</body>
+</html>

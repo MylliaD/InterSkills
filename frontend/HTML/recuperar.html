@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recuperar contraseña - InterSkill</title>
+    <link rel="stylesheet" href="../CSS/estilos.css">
+    <link rel="stylesheet" href="../CSS/autenticacion.css">
+</head>
+<body>
+
+<header class="header">
+    <div class="container header-content">
+        <a href="inicio.html" class="logo">InterSkill</a>
+
+        <nav class="nav">
+            <a href="../HTML/inicio.html">Inicio</a>
+            <a href="../HTML/login.html">Iniciar sesión</a>
+        </nav>
+
+        <button class="menu-btn">☰</button>
+    </div>
+</header>
+
+<main class="auth-page">
+    <div class="auth-card">
+
+        <h2 class="auth-title">Recuperar contraseña</h2>
+        <p style="font-size:0.9rem; margin-bottom:1rem;">
+            Ingresa tu correo y te enviaremos un código de recuperación.
+        </p>
+
+        <form id="recuperarForm" class="auth-form">
+
+            <div class="auth-field">
+                <label for="correoRecuperar">Correo registrado</label>
+                <input type="email" id="correoRecuperar" required placeholder="usuario@correo.com">
+            </div>
+
+            <button type="submit" class="auth-button">
+                Enviar código
+            </button>
+
+            <p id="recuperarMessage" class="auth-message"></p>
+        </form>
+
+    </div>
+</main>
+
+<script src="../JAVASCRIPT/recuperar.js"></script>
+</body>
+</html>

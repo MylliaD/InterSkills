@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Detalle de oferta</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: #eef2f7;
+        }
+
+        .card-detalle {
+            background: #fff;
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            max-width: 900px;
+            margin: 40px auto;
+        }
+
+        .img-preview {
+            width: 100%;
+            border-radius: 15px;
+            margin-bottom: 15px;
+        }
+
+        /* ==== MODALES ==== */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+        }
+
+        .modal.hidden {
+            display: none !important;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 400px;
+        }
+
+        .btn.ok {
+            background: #28a745;
+            color: white;
+            margin-top: 10px;
+            width: 100%;
+        }
+
+        .btn.cancel {
+            background: #dc3545;
+            color: white;
+            margin-top: 10px;
+            width: 100%;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="card-detalle">
+
+        <!-- BOTÓN DE RETROCEDER -->
+        <button onclick="window.history.back()" class="btn btn-secondary mb-3"
+            style="display: inline-flex; align-items: center; gap: 0.5rem;">
+            <span style="font-size: 1.2rem;">←</span> Volver
+        </button>
+
+        <!-- TÍTULO Y USUARIO -->
+        <h2 id="titulo" class="fw-bold mb-1"></h2>
+        <p class="text-muted mb-2">
+            Publicado por:
+            <span id="nombreUsuario" class="fw-semibold text-primary"></span>
+        </p>
+
+        <hr>
+
+        <!-- DESCRIPCIÓN -->
+        <h5 class="fw-bold mt-3">Descripción</h5>
+        <p id="descripcion" class="text-muted"></p>
+
+        <!-- PRECIO / HABILIDAD / UBICACIÓN -->
+        <h5 class="fw-bold mt-4">Precio</h5>
+        <p id="precio" class="fs-5 text-success fw-bold"></p>
+
+        <h5 class="fw-bold mt-4">Habilidad que ofrece</h5>
+        <p id="habilidad" class="text-primary fw-semibold"></p>
+
+        <h5 class="fw-bold mt-4">Ubicación</h5>
+        <p id="ubicacion" class="text-danger fw-semibold"></p>
+
+        <hr class="mt-4">
+
+        <!-- ARCHIVOS -->
+        <h5 class="fw-bold">Archivos / Imágenes</h5>
+        <div id="imagenesContainer" class="row mt-3"></div>
+
+        <hr class="mt-4">
+
+        <!-- BOTONES -->
+        <div class="d-flex gap-2 flex-wrap">
+            <button class="btn btn-primary" id="btnContactar">💬 Contactar</button>
+            <button class="btn btn-success" id="btnAceptar">✅ Aceptar oferta</button>
+            <button class="btn btn-warning" id="btnContraOferta">🔁 Contraoferta</button>
+        </div>
+
+    </div>
+
+    <!-- ===================== MODAL ACEPTAR ===================== -->
+    <div id="modalAceptar" class="modal hidden">
+        <div class="modal-content">
+            <h4 class="fw-bold">Aceptar oferta</h4>
+
+            <label>Fecha estimada de finalización:</label>
+            <input type="date" id="fecha_final" class="form-control mb-3">
+
+            <button id="btnConfirmarAceptar" class="btn ok">Confirmar</button>
+            <button onclick="cerrarModalAceptar()" class="btn cancel">Cancelar</button>
+        </div>
+    </div>
+
+    <!-- ===================== MODAL CONTRAOFERTA ===================== -->
+    <div id="modalContra" class="modal hidden">
+        <div class="modal-content">
+
+            <h4 class="fw-bold">Enviar contraoferta</h4>
+
+            <label>Precio propuesto:</label>
+            <input type="number" id="precio_contra" class="form-control mb-3" min="0">
+
+            <label>Habilidad del usuario (para intercambiar):</label>
+            <select id="selectHabilidadContra" class="form-select mb-3">
+                <option value="">Selecciona una habilidad</option>
+            </select>
+
+            <label>Mensaje adicional:</label>
+            <textarea id="mensaje_contra" class="form-control mb-3"></textarea>
+
+            <button id="btnConfirmarContra" class="btn ok">Enviar</button>
+            <button onclick="cerrarModalContra()" class="btn cancel">Cancelar</button>
+        </div>
+    </div>
+
+    <!-- Bootstrap -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- TU JS -->
+    <script src="../../frontend/JAVASCRIPT/detalle_oferta.js"></script>
+
+</body>
+
+</html>

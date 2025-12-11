@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - InterSkill</title>
+    <link rel="stylesheet" href="../CSS/estilos.css">
+    <link rel="stylesheet" href="../CSS/dashboard.css">
+    <link rel="stylesheet" href="../CSS/notificaciones.css">
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="container header-content">
+            <a href="inicio.html" class="logo">InterSkill</a>
+
+            <nav class="nav">
+                <!-- PERFIL -->
+                <a href="perfil.html">Perfil</a>
+
+                <!-- NOTIFICACIONES (por ahora solo el link, luego le metemos el contador) -->
+                <a href="notificaciones.html">
+                    Notificaciones
+                    <span id="contadorNoti" class="badge-noti hidden">0</span>
+                </a>
+
+                <!-- CERRAR SESIÓN (usa el mismo id que el botón anterior) -->
+                <a href="#" id="btnLogout">Cerrar sesión</a>
+            </nav>
+
+            <button class="menu-btn">☰</button>
+        </div>
+    </header>
+
+    <main class="container" style="margin-top: 2.5rem;">
+
+        <!-- Saludo -->
+        <section style="margin-bottom: 2rem;">
+            <h2 id="saludoUsuario">Hola 👋</h2>
+            <p>Bienvenido a tu panel principal de InterSkill.</p>
+        </section>
+        <!-- Tarjetas resumen -->
+        <section class="grid" style="margin-bottom: 2rem;">
+            <!-- Perfil -->
+            <div class="card">
+                <h3>Tu perfil</h3>
+                <p id="resumenPerfil">Revisa y completa tu información personal.</p>
+                <a href="perfil.html" class="btn-secondary" style="display:inline-block; margin-top:0.5rem;">
+                    Ver perfil
+                </a>
+            </div>
+
+            <!-- Habilidades -->
+            <div class="card">
+                <h3>Mis habilidades</h3>
+                <p>
+                    Tienes <span id="contadorHabilidades">0</span> habilidades registradas.
+                </p>
+                <a href="perfil.html?tab=habilidades">Gestionar habilidades</a>
+            </div>
+
+            <!-- Ofertas -->
+            <div class="card">
+                <h3>Ofertas</h3>
+                <p>
+                    Publica una oferta para que otros usuarios puedan verla y postularse.
+                </p>
+                <a href="../../frontend/HTML/ofertas_publicas.html" class="btn-secondary"
+                    style="display:inline-block; margin-top:0.5rem;">
+                    Publicar oferta
+                </a>
+            </div>
+
+            <!-- Mensajes (APARTADO RESERVADO) -->
+            <div class="card">
+                <h3>Mensajes</h3>
+                <p>
+                    Módulo de mensajería entre usuarios.<br>
+                    (Implementación pendiente por tu compañero 👷‍♂️)
+                </p>
+                <a href="mensajes.html" class="btn-secondary" style="display:inline-block; margin-top:0.5rem;">
+                    Ir a mensajes
+                </a>
+            </div>
+            <!-- Búsqueda -->
+            <div class="card">
+                <h3>Búsqueda global</h3>
+                <p>
+                    Encuentra usuarios, habilidades y categorías rápidamente.
+                </p>
+                <a href="buscar.html" class="btn-secondary" style="display:inline-block; margin-top:0.5rem;">
+                    Abrir buscador
+                </a>
+            </div>
+            <!-- Configuración -->
+            <div class="card">
+                <h3>Configuración</h3>
+                <p>
+                    Ajusta tus preferencias de cuenta, privacidad y notificaciones.
+                </p>
+                <a href="configuracion.html" class="btn-secondary" style="display:inline-block; margin-top:0.5rem;">
+                    Abrir configuración
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <script src="../JAVASCRIPT/dashboard.js"></script>
+    <script src="../JAVASCRIPT/contadorNotificaciones.js"></script>
+    <script src="../JAVASCRIPT/configuracion.js"></script>
+</body>
+
+</html>

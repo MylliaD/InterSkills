@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verificar código - InterSkill</title>
+    <link rel="stylesheet" href="../CSS/estilos.css">
+    <link rel="stylesheet" href="../CSS/autenticacion.css">
+</head>
+<body>
+
+<header class="header">
+    <div class="container header-content">
+        <a href="../HTML/inicio.html" class="logo">InterSkill</a>
+    </div>
+</header>
+
+<main class="auth-page">
+    <div class="auth-card">
+
+        <h2 class="auth-title">Verificación 2FA</h2>
+
+        <form id="codigoForm" class="auth-form">
+
+            <div class="auth-field">
+                <label for="codigo">Código enviado al correo</label>
+                <input type="text" id="codigo" maxlength="6" required placeholder="123456">
+            </div>
+
+            <button class="auth-button" type="submit">Verificar</button>
+
+            <p id="codigoMessage" class="auth-message"></p>
+        </form>
+
+    </div>
+</main>
+
+<script src="../JAVASCRIPT/verificar-2fa.js"></script>
+</body>
+</html>

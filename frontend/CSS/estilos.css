@@ -1,0 +1,338 @@
+/* ======================================================================
+   INTERSKILL — LANDING PAGE PRO | ULTRA CLEAN + MODERNA + PREMIUM
+   Hecho 100% para TU HTML, sin romper dashboard ni perfil
+====================================================================== */
+
+/* -------- PALETA DEL DISEÑO -------- */
+:root {
+    --morado: #4f46e5;
+    --morado-oscuro: #4338ca;
+    --morado-claro: #eef2ff;
+
+    --texto: #1e1f29;
+    --texto-suave: #6b6b80;
+
+    --blanco: #ffffff;
+    --gris-fondo: #f7f8fc;
+
+    --radius: 18px;
+    --sombra: 0 12px 32px rgba(0, 0, 0, 0.08);
+
+    /* Variables Botones */
+    --btn-sec-bg: #1e1f29;
+    --btn-sec-text: #ffffff;
+}
+
+/* -------- MODO OSCURO -------- */
+body.dark-mode {
+    --morado: #6366f1;
+    --morado-oscuro: #4f46e5;
+    --morado-claro: #1f2937;
+
+    --texto: #f3f4f6;
+    --texto-suave: #9ca3af;
+
+    --blanco: #111827;
+    --gris-fondo: #0f172a;
+
+    --sombra: 0 12px 32px rgba(0, 0, 0, 0.4);
+
+    /* Botones Dark Mode */
+    --btn-sec-bg: #374151;
+    --btn-sec-text: #f3f4f6;
+
+    background: #0f172a;
+}
+
+body.dark-mode .card {
+    border-top-color: var(--morado);
+    background: var(--blanco);
+    /* Asegurar fondo oscuro */
+}
+
+body.dark-mode .header {
+    background: rgba(17, 24, 39, 0.9);
+}
+
+/* -------- TAMAÑO DE FUENTE -------- */
+html.font-small {
+    font-size: 14px;
+}
+
+html.font-medium {
+    font-size: 16px;
+}
+
+/* Default */
+html.font-large {
+    font-size: 18px;
+}
+
+/* -------- RESET GENERAL -------- */
+body {
+    margin: 0;
+    font-family: "Poppins", sans-serif;
+    background: linear-gradient(180deg, #f8f8ff, #eef2ff);
+    color: var(--texto);
+    overflow-x: hidden;
+}
+
+.container {
+    max-width: 1200px;
+    margin: auto;
+    padding: 0 1.5rem;
+}
+
+/* =====================================================================
+   🟣 HEADER / NAVBAR — ESTILO GLASS PREMIUM
+===================================================================== */
+.header {
+    background: rgba(79, 70, 229, 0.88);
+    padding: 16px 0;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.15);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 1.7rem;
+    font-weight: 800;
+    color: var(--blanco);
+    text-decoration: none;
+    letter-spacing: 0.5px;
+}
+
+.nav a {
+    color: var(--blanco);
+    margin-left: 1.6rem;
+    text-decoration: none;
+    font-weight: 500;
+    transition: 0.25s ease;
+}
+
+.nav a:hover {
+    opacity: 0.85;
+    transform: translateY(-2px);
+}
+
+/* Botón menú (mobile) */
+.menu-btn {
+    display: none;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 2rem;
+    cursor: pointer;
+}
+
+/* Accesibilidad */
+.font-size-controls {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.6rem;
+    padding: 8px 20px;
+}
+
+.font-size-controls button {
+    background: rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    color: white;
+    padding: 4px 8px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.font-size-controls button:hover {
+    background: rgba(255, 255, 255, 0.35);
+}
+
+/* =====================================================================
+   🟣 HERO — ESTILO SUBTIL PREMIUM + ANIMACIÓN
+===================================================================== */
+.hero {
+    padding: 6rem 1rem 4rem;
+    text-align: center;
+}
+
+.hero h1 {
+    font-size: 3rem;
+    font-weight: 800;
+    color: var(--morado);
+    margin-bottom: 1rem;
+}
+
+.hero p {
+    max-width: 700px;
+    margin: auto;
+    font-size: 1.2rem;
+    color: var(--texto-suave);
+}
+
+.btn-primary {
+    display: inline-block;
+    margin-top: 1.8rem;
+    padding: 0.9rem 2rem;
+    background: linear-gradient(135deg, var(--morado), var(--morado-oscuro));
+    color: white;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: .25s ease;
+    box-shadow: 0 10px 25px rgba(79, 70, 229, 0.35);
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 32px rgba(79, 70, 229, 0.45);
+}
+
+/* =====================================================================
+   🟣 FEATURES — TARJETAS PROFESIONALES
+===================================================================== */
+.features {
+    padding: 4rem 1rem;
+    text-align: center;
+}
+
+.features h2 {
+    font-size: 2.2rem;
+    margin-bottom: 0.4rem;
+    color: var(--texto);
+}
+
+.subtitle {
+    color: var(--texto-suave);
+    margin-bottom: 2.5rem;
+}
+
+.grid {
+    display: grid;
+    gap: 2rem;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+}
+
+/* CARD PREMIUM */
+.card {
+    background: var(--blanco);
+    padding: 2rem;
+    border-radius: var(--radius);
+    box-shadow: var(--sombra);
+    transition: 0.25s ease;
+    border-top: 6px solid var(--morado);
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 22px 35px rgba(79, 70, 229, 0.25);
+}
+
+.card h3 {
+    color: var(--morado-oscuro);
+    font-size: 1.4rem;
+    margin-bottom: 0.6rem;
+}
+
+.card p {
+    color: var(--texto-suave);
+}
+
+/* =====================================================================
+   🟣 CTA — SECCIÓN DESTACADA
+===================================================================== */
+.cta {
+    padding: 4rem 1rem;
+    text-align: center;
+    background: linear-gradient(135deg, var(--morado-claro), #ffffff);
+}
+
+.cta h2 {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+}
+
+.btn-secondary {
+    display: inline-block;
+    margin-top: 1.3rem;
+    padding: 0.8rem 1.8rem;
+    background: var(--btn-sec-bg);
+    color: var(--btn-sec-text);
+    text-decoration: none;
+    border-radius: 50px;
+    font-weight: 600;
+    transition: 0.25s;
+    border: none;
+    cursor: pointer;
+}
+
+.btn-secondary:hover {
+    background: #2d2d2d;
+    transform: translateY(-3px);
+}
+
+/* Dark mode override for secondary buttons */
+body.dark-mode .btn-secondary {
+    background: var(--btn-sec-bg);
+    color: var(--btn-sec-text);
+    border: 1px solid #4b5563;
+}
+
+body.dark-mode .btn-secondary:hover {
+    background: #4b5563;
+}
+
+/* Tamaño pequeño de botón */
+.btn-sm {
+    padding: 0.5rem 1rem;
+    font-size: 0.875rem;
+}
+
+/* =====================================================================
+   🟣 FOOTER
+===================================================================== */
+.footer {
+    background: var(--texto);
+    color: #e5e5e5;
+    text-align: center;
+    padding: 2rem 1rem;
+    margin-top: 3rem;
+}
+
+/* =====================================================================
+   📱 RESPONSIVE
+===================================================================== */
+@media (max-width: 768px) {
+    .nav {
+        display: none;
+        flex-direction: column;
+        background: var(--morado);
+        position: absolute;
+        top: 70px;
+        right: 20px;
+        border-radius: 12px;
+        padding: 1.2rem;
+        gap: 1rem;
+        box-shadow: var(--sombra);
+    }
+
+    .nav.active {
+        display: flex;
+    }
+
+    .menu-btn {
+        display: block;
+    }
+
+    .hero h1 {
+        font-size: 2.2rem;
+    }
+}

@@ -1,0 +1,294 @@
+.notificaciones-container {
+    max-width: 900px;
+    margin: 3rem auto;
+    padding: 1.5rem;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+}
+
+.subtexto {
+    color: #666;
+    margin-bottom: 1.5rem;
+}
+
+.fila-botones {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.acciones {
+    display: flex;
+    gap: 10px;
+}
+
+.btn-accion {
+    background: #5a33ea;
+    color: white;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.btn-accion:hover {
+    background: #4526b0;
+}
+
+.btn-accion.rojo {
+    background: #d9534f;
+}
+
+.btn-accion.rojo:hover {
+    background: #b52b27;
+}
+
+.notificacion {
+    padding: 1rem;
+    border-bottom: 1px solid #eee;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.notificacion:last-child {
+    border-bottom: none;
+}
+
+.notificacion-icon {
+    font-size: 1.9rem;
+}
+
+.notificacion-texto {
+    flex: 1;
+}
+
+.notificacion-fecha {
+    font-size: .8rem;
+    color: #777;
+}
+
+.btn-leer, .btn-eliminar {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    font-size: 1.1rem;
+}
+
+.btn-eliminar {
+    color: #d9534f;
+}
+.notificaciones-container {
+    max-width: 900px;
+    margin: 3rem auto;
+    padding: 1.5rem;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+}
+
+.fila-botones {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.acciones {
+    display: flex;
+    gap: .5rem;
+    flex-wrap: wrap;
+}
+
+.btn-accion {
+    padding: .5rem .9rem;
+    border-radius: 999px;
+    border: none;
+    cursor: pointer;
+    font-size: .9rem;
+    background: #2563eb;
+    color: #fff;
+    transition: background .2s, transform .1s;
+}
+
+.btn-accion.rojo {
+    background: #dc2626;
+}
+
+.btn-accion:hover {
+    background: #1d4ed8;
+    transform: translateY(-1px);
+}
+
+.btn-accion.rojo:hover {
+    background: #b91c1c;
+}
+
+/* Tarjetas de notificaciones */
+
+.notificacion {
+    display: flex;
+    gap: 1rem;
+    padding: .9rem 1rem;
+    border-radius: 10px;
+    border: 1px solid #eee;
+    margin-bottom: .7rem;
+    background: #f9fafb;
+    cursor: pointer;
+    align-items: flex-start;
+    transition: background .2s, box-shadow .2s, transform .1s;
+}
+
+.notificacion:hover {
+    background: #eef2ff;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    transform: translateY(-1px);
+}
+
+.notificacion-leida {
+    background: #f5f5f5;
+    opacity: 0.8;
+}
+
+.notificacion-icon {
+    font-size: 1.8rem;
+    margin-top: .2rem;
+}
+
+.notificacion-texto {
+    flex: 1;
+    font-size: .95rem;
+}
+
+.notificacion-texto strong {
+    display: inline-block;
+    margin-bottom: .2rem;
+}
+
+.notificacion-fecha {
+    font-size: .8rem;
+    color: #777;
+    margin-top: .25rem;
+}
+
+.noti-link {
+    display: inline-block;
+    margin-top: .4rem;
+    font-size: .85rem;
+    color: #2563eb;
+    text-decoration: none;
+}
+
+.noti-link:hover {
+    text-decoration: underline;
+}
+
+/* Acciones a la derecha */
+
+.notificacion-acciones {
+    display: flex;
+    flex-direction: column;
+    gap: .35rem;
+    align-items: flex-end;
+}
+
+.btn-mini {
+    border: none;
+    border-radius: 999px;
+    padding: .25rem .6rem;
+    font-size: .75rem;
+    cursor: pointer;
+    background: #e5e7eb;
+    transition: background .2s, transform .1s;
+}
+
+.btn-mini.btn-leer {
+    background: #22c55e;
+    color: #fff;
+}
+
+.btn-mini.btn-eliminar {
+    background: #dc2626;
+    color: #fff;
+}
+
+.btn-mini:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.05);
+}
+
+.leida-tag {
+    font-size: .75rem;
+    color: #16a34a;
+    font-weight: 600;
+}
+
+.grupo-titulo {
+    margin: 1.4rem 0 .7rem;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #374151;
+}
+
+/* =============================== */
+/* CONTENEDOR GENERAL DE FILTROS  */
+/* =============================== */
+.filtros-container {
+    margin-bottom: 20px;
+    background: #f9f9ff;
+    padding: 15px 20px;
+    border-radius: 12px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+}
+
+/* Grupo (Estado / Tipo / Fecha) */
+.filtros-grupo {
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+/* Título (Estado:, Tipo:, Fecha:) */
+.filtro-titulo {
+    font-weight: bold;
+    margin-right: 10px;
+    font-size: 0.95rem;
+    color: #344675;
+}
+
+/* =============================== */
+/* CHIPS (botones estilo Material) */
+/* =============================== */
+.chip {
+    padding: 6px 12px;
+    background: #e9ecff;
+    border: 1px solid #cdd4ff;
+    color: #344675;
+    border-radius: 16px;
+    font-size: 0.85rem;
+    margin: 4px;
+    cursor: pointer;
+    transition: 0.2s;
+    user-select: none;
+}
+
+.chip:hover {
+    background: #d9deff;
+    border-color: #b9c4ff;
+}
+
+/* Chip activo */
+.chip.activo {
+    background: #4a6cf7;
+    border-color: #3d57cc;
+    color: white;
+    box-shadow: 0 2px 6px rgba(74,108,247,0.4);
+}
+
+/* Animación al hacer click */
+.chip:active {
+    transform: scale(0.94);
+}

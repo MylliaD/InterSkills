@@ -1,0 +1,156 @@
+/* ================================
+   ESTILO GLOBAL MODERNO
+================================ */
+
+body {
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+    background: #f0f2f8;
+    color: #222;
+}
+
+/* ================================
+   HEADER (modernizado)
+================================ */
+
+.header {
+    background: linear-gradient(135deg, #005eff, #3b82ff);
+    color: white;
+    padding: 22px 35px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 4px solid #003bb3;
+}
+
+.header h1 {
+    margin: 0;
+    font-weight: 700;
+    font-size: 28px;
+}
+
+.btn-publicar {
+    background: #00d26a;
+    padding: 12px 20px;
+    border-radius: 10px;
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+    transition: .2s;
+}
+
+.btn-publicar:hover {
+    background: #02bf60;
+}
+
+/* ================================
+   FILTROS
+================================ */
+
+.filtros {
+    background: #fff;
+    padding: 18px 20px;
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    border-bottom: 1px solid #d6d6d6;
+}
+
+.filtros input,
+.filtros select {
+    padding: 10px;
+    border: 1px solid #cdd4e0;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+.filtros button {
+    background: linear-gradient(135deg, #006aff, #0051cc);
+    color: white;
+    padding: 10px 18px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.filtros button:hover {
+    background: #004ec4;
+}
+
+/* ================================
+   CONTENEDOR DE OFERTAS
+================================ */
+
+.contenedor-ofertas {
+    display: grid;
+    padding: 30px;
+    gap: 28px;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+}
+
+/* ================================
+   🔥 NUEVA CARD PREMIUM
+================================ */
+
+.card-pro {
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 26px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.06);
+    border: 1px solid rgba(0,0,0,0.05);
+    transition: 0.25s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.card-pro:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 14px 40px rgba(0,0,0,0.12);
+    border-color: #c9d9ff;
+    background: #f9fbff;
+}
+
+/* TÍTULO */
+.card-pro h3 {
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+/* DESCRIPCIÓN */
+.card-pro .descripcion {
+    color: #555;
+    margin-bottom: 12px;
+    line-height: 1.4;
+    font-size: 15px;
+}
+
+/* PRECIO */
+.card-pro .precio {
+    color: #16a34a;
+    font-weight: 700;
+    font-size: 17px;
+    margin-bottom: 12px;
+}
+
+/* UBICACIÓN */
+.card-pro .ubicacion {
+    color: #d11f1f;
+    font-weight: 500;
+    margin-bottom: 20px;
+    font-size: 15px;
+}
+
+/* BOTÓN */
+.card-pro .btn-ver {
+    color: #0055ff;
+    font-weight: 600;
+    text-decoration: none;
+    font-size: 15px;
+    margin-top: auto;
+}
+
+.card-pro .btn-ver:hover {
+    text-decoration: underline;
+}
