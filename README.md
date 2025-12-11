@@ -378,3 +378,4 @@ Para reportar bugs o solicitar features:
 
 **Última actualización**: 11 de Diciembre, 2024  
 
+6. Prueba de flujo de trabajo terminada.
